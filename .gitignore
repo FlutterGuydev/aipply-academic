@@ -1,0 +1,18 @@
+# Dart / Flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+
+# Maxfiy kalitlar
+*.secret.local
+.env
+.env.*
+
+# Firebase
+firebase/functions/node_modules/
+firebase/functions/lib/
+firebase/.emulator-data/
+*-debug.log

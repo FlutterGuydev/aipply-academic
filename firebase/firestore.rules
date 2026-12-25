@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// Aipply Academy AMS — Firestore qoidalari.
+// Yozish faqat server (Cloud Functions / Admin SDK) orqali. Ilova faqat o'qiydi.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Rol kirishda custom token'ga yoziladi (authVerifyCode).
+    function isStaff() {
+      return signedIn() && request.auth.token.role in
+        ['manager', 'academicLead', 'methodist', 'administrator'];
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isStaff());
+      allow write: if false;
+    }
+
+    // Telegram bog'lanishlari va kirish kodlari — ilovaga butunlay yopiq.
+    match /telegram_links/{phone} {
+      allow read, write: if false;
+    }
+    match /login_codes/{phone} {
+      allow read, write: if false;
+    }
+
+    // Qolgan hamma narsa: alohida ruxsat berilmaguncha yopiq.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

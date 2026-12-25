@@ -1,0 +1,9 @@
+# Maxfiy kalitlar — hech qachon commit qilinmaydi
+functions/.secret.local
+functions/.env.local
+*.local
+
+functions/node_modules/
+functions/lib/
+.emulator-data/
+*-debug.log

@@ -1,0 +1,28 @@
+{
+  "name": "aipply-functions",
+  "description": "Aipply Academy AMS — server: Telegram orqali kod bilan kirish.",
+  "private": true,
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.scripts.json --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "bot:poll": "tsx scripts/poll-bot.ts",
+    "seed": "tsx scripts/seed.ts",
+    "user:add": "tsx scripts/add-user.ts",
+    "e2e": "tsx scripts/e2e.ts"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0",
+    "firebase-functions": "^7.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3"
+  }
+}
